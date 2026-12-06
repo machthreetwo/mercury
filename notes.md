@@ -10,3 +10,4 @@ First look":
 2. first 600 chars: b[0:600]
 3. total charracters: 22493387 (len(b))
 4. no of times <|endoftext|> appears =27630 q.count("<|endoftext|>")
+5. <|endoftext|> = no. of stories
