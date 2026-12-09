@@ -38,7 +38,20 @@ def sample_next(model,current:str, rng:random.Random)->str:
      roll=rng.choices(options, weights=weight)[0]
      return roll
 
-     
+def babble(model,rng,max_chars:int=500)->str:
+     """Generation loop, combines everything from the above function to write a story."""
+     current=EDGE
+     out=""
+
+     while (len(out)<max_chars):
+          nxt=sample_next(model,current,rng)
+          if nxt==EDGE:
+               break
+          out=out+nxt
+          current=nxt
+
+     return out
+
      
 
 
@@ -50,12 +63,31 @@ model=count_bigrams(stories)
 # print(sorted(model["q"].items(), key=lambda kv: kv[1], reverse=True)[:5])
 # print(sorted(model[EDGE].items(), key=lambda kv: kv[1], reverse=True)[:5])
 # model = count_bigrams(['ab','b'])  
-rng = random.Random(0)    
-counts={}
-for _ in range(27630):
+# rng = random.Random(0)    
+# counts={}
+# for _ in range(27630):
 
-    nxt = sample_next(model, EDGE, rng)
-    counts[nxt]=counts.get(nxt,0)+1  
-print(counts)                           
+#     nxt = sample_next(model, EDGE, rng)
+#     counts[nxt]=counts.get(nxt,0)+1  
+# print(counts)                           
      
-    
+rng = random.Random(0)
+
+# Check 1: ["ab", "b"] can only give "ab" or "b"
+# t = count_bigrams(["ab", "b"])
+results = set()
+for _ in range(200):
+    results.add(babble(stories, rng))
+print("check 1:", results)                      # expect {'ab', 'b'}
+
+# Check 2: the cat/hat table never gives "cat", and everything starts with t
+# t2 = count_bigrams(["the cat", "the hat"])
+# results2 = set()
+# for _ in range(2000):
+#     results2.add(babble(t2, rng))
+# print("check 2 'cat' possible?", "cat" in results2)    # expect False
+# print("check 2 includes:", [x for x in ["the cat", "the hat", "that", "t"] if x in results2])
+# print("check 2 all start with t?", all(r.startswith("t") for r in results2))  # expect True
+
+# # Check 3: max_chars = 0 gives an empty string
+# print("check 3:", repr(babble(t, rng, max_chars=0)))    # expect '' 
