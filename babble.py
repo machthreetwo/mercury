@@ -39,7 +39,9 @@ def sample_next(model,current:str, rng:random.Random)->str:
      return roll
 
 def babble(model,rng,max_chars:int=500)->str:
-     """Generation loop, combines everything from the above function to write a story."""
+     """Generate one story: start from EDGE and keep calling sample_next(),
+        stopping when the model picks EDGE or the text reaches max_chars.
+        The returned text never contains EDGE."""
      current=EDGE
      out=""
 
@@ -76,16 +78,14 @@ rng = random.Random(0)
 # Check 1: ["ab", "b"] can only give "ab" or "b"
 # t = count_bigrams(["ab", "b"])
 results = set()
-for _ in range(200):
-    results.add(babble(stories, rng))
-print("check 1:", results)                      # expect {'ab', 'b'}
+for _ in range(2000):
+    results.add(babble(model, rng))
+print(results)                      
 
-# Check 2: the cat/hat table never gives "cat", and everything starts with t
-# t2 = count_bigrams(["the cat", "the hat"])
-# results2 = set()
-# for _ in range(2000):
-#     results2.add(babble(t2, rng))
-# print("check 2 'cat' possible?", "cat" in results2)    # expect False
+results2 = set()
+for _ in range(2000):
+    results2.add(babble(model, rng))
+print("check 2 'cat' possible?", "cat" in results2)    # expect False
 # print("check 2 includes:", [x for x in ["the cat", "the hat", "that", "t"] if x in results2])
 # print("check 2 all start with t?", all(r.startswith("t") for r in results2))  # expect True
 
