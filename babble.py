@@ -7,6 +7,7 @@ def read_stories(path:str) ->list[str]:
     read=f.read()
     # print([p.strip() for p in text_r.split("<|endoftext|>")])
     story=[]
+
     for p in read.split("<|endoftext|>"):
         cleaned=p.strip()
         if cleaned !="":
@@ -54,9 +55,7 @@ def babble(model,rng,max_chars:int=500)->str:
 
      return out
 
-     
-
-
+ 
 if __name__ =="__main__":
      stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
      model=count_bigrams(stories)
@@ -65,26 +64,27 @@ if __name__ =="__main__":
      for n in range(1,4):
           print(f"---story {n}---")
           print(babble(model,rng))
+      
 # stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
-# # print(storyf)
-# # print('\n',len(storyf))
+# print(storyf)
+# print('\n',len(storyf))
 # model=count_bigrams(stories)
-# # print(model["q"])
-# # print(sorted(model["q"].items(), key=lambda kv: kv[1], reverse=True)[:5])
-# # print(sorted(model[EDGE].items(), key=lambda kv: kv[1], reverse=True)[:5])
-# # model = count_bigrams(['ab','b'])  
-# # rng = random.Random(0)    
-# # counts={}
-# # for _ in range(27630):
+# print(model["t"])
+# print(sorted(model["q"].items(), key=lambda kv: kv[1], reverse=True)[:5])
+# print(sorted(model[EDGE].items(), key=lambda kv: kv[1], reverse=True)[:5])
+# model = count_bigrams(['ab','b'])  
+# rng = random.Random(0)    
+# counts={}
+# for _ in range(27630):
 
-# #     nxt = sample_next(model, EDGE, rng)
-# #     counts[nxt]=counts.get(nxt,0)+1  
-# # print(counts)                           
+#     nxt = sample_next(model, EDGE, rng)
+#     counts[nxt]=counts.get(nxt,0)+1  
+# print(counts)                           
      
 # rng = random.Random(0)
 
-# # Check 1: ["ab", "b"] can only give "ab" or "b"
-# # t = count_bigrams(["ab", "b"])
+# Check 1: ["ab", "b"] can only give "ab" or "b"
+# t = count_bigrams(["ab", "b"])
 # results = set()
 # for _ in range(1):
 #     results.add(babble(model, rng))
@@ -99,9 +99,9 @@ if __name__ =="__main__":
 # for _ in range(1):
 #     results3.add(babble(model, rng))
 # print("\n",results3)  
-#   # expect False
-# # print("check 2 includes:", [x for x in ["the cat", "the hat", "that", "t"] if x in results2])
-# # print("check 2 all start with t?", all(r.startswith("t") for r in results2))  # expect True
+  # expect False
+# print("check 2 includes:", [x for x in ["the cat", "the hat", "that", "t"] if x in results2])
+# print("check 2 all start with t?", all(r.startswith("t") for r in results2))  # expect True
 
-# # # Check 3: max_chars = 0 gives an empty string
-# # print("check 3:", repr(babble(t, rng, max_chars=0)))    # expect '' 
+# Check 3: max_chars = 0 gives an empty string
+# print("check 3:", repr(babble(t, rng, max_chars=0)))    # expect '' 

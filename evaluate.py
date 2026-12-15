@@ -1,0 +1,20 @@
+from babble import read_stories,count_bigrams,EDGE
+
+def split_train_val(stories: list[str]) -> tuple[list[str], list[str]]:
+    """Splits the data into training and validation data so that the score is honest"""
+    train=[]
+    val=[]
+    for i, s in enumerate(stories):
+        if(i%10==0):
+            val.append(s)
+        else:
+            train.append(s)
+    
+    return train,val
+
+
+if __name__ =="__main__":
+    stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
+    train,val=split_train_val(stories)
+    print(len(train)+len(val)==len(stories))
+
