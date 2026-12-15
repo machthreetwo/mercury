@@ -26,3 +26,5 @@ if __name__ =="__main__":
     train,val=split_train_val(stories)
     assert len(train)+len(val)==len(stories), "Sum of both the list's len should be equal to the total len"
     print(len(vocabulary(stories)))
+    voc=vocabulary( stories)
+    print(voc)
