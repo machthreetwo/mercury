@@ -16,5 +16,5 @@ def split_train_val(stories: list[str]) -> tuple[list[str], list[str]]:
 if __name__ =="__main__":
     stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
     train,val=split_train_val(stories)
-    print(len(train)+len(val)==len(stories))
+    assert print(len(train)+len(val)==len(stories)), "Sum of both the list's len should be equal to the total len"
 
