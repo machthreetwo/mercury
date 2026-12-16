@@ -22,11 +22,13 @@ def vocabulary(stories:list[str])->list[str]:
     return(sorted(v))
 
 def bigram_prob(table,current:str,nxt:str,alpha:float,vocab_size:int)->float:
-    for i in table:
-        if i==nxt:
-            count=count+1
-        else:
-            bcount=bcount+1
+    """Smoothing function using the add alpha smoothing"""
+    row=table.get(current,{})
+    top=row.get(nxt,0)
+    bottom=sum(row.values())
+    return (top+alpha)/(bottom+alpha*vocab_size)
+
+
 
 
 
@@ -38,4 +40,7 @@ if __name__ =="__main__":
     # print(len(vocabulary(stories)))
     # voc=vocabulary( stories)
     # print(voc)
-    print(count_bigrams(['ab', 'b']))
+    # print(count_bigrams(['ab', 'b']))
+    t = count_bigrams(['ab', 'b'])
+    print(bigram_prob(t, EDGE, 'b', 1, 3))  
+
