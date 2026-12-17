@@ -56,15 +56,16 @@ def babble(model,rng,max_chars:int=500)->str:
      return out
 
  
-# if __name__ =="__main__":
-#      stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
-#      model=count_bigrams(stories)
-#      rng=random.Random(0)
+if __name__ =="__main__":
+     stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
+     model=count_bigrams(stories)
+     rng=random.Random(0)
 
-#      for n in range(1,4):
-#           print(f"---story {n}---")
-#           print(babble(model,rng))
-      
+     for n in range(1,4):
+          print(f"---story {n}---")
+          print(babble(model,rng))
+               
+#Tests 
 # stories=read_stories("data/TinyStoriesV2-GPT4-valid.txt")
 # print(storyf)
 # print('\n',len(storyf))
@@ -72,8 +73,8 @@ def babble(model,rng,max_chars:int=500)->str:
 # print(model["t"])
 # print(sorted(model["q"].items(), key=lambda kv: kv[1], reverse=True)[:5])
 # print(sorted(model[EDGE].items(), key=lambda kv: kv[1], reverse=True)[:5])
-model = count_bigrams(['ab','b'])  
-print(model)
+# model = count_bigrams(['ab','b'])  
+# print(model)
 # rng = random.Random(0)    
 # counts={}
 # for _ in range(27630):
