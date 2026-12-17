@@ -1,3 +1,4 @@
+import math
 from babble import read_stories,count_bigrams,EDGE
 
 def split_train_val(stories: list[str]) -> tuple[list[str], list[str]]:
@@ -29,6 +30,23 @@ def bigram_prob(table,current:str,nxt:str,alpha:float,vocab_size:int)->float:
     return (top+alpha)/(bottom+alpha*vocab_size)
 
 
+def avg_nll(table, stories:list[str],alpha:float,vocab_size:int)->float:
+    """Gives a score to the model, the lower the score, the less surprised the model is.
+    Returns the average of −ln(p) over every step of every story"""
+    total_surprise=0
+    step_count=0
+    for s in stories:
+        story=EDGE+s+EDGE
+        for a in range(len(story)-1):
+            cur=story[a]
+            nxt=story[a+1]
+            p=bigram_prob(table,cur,nxt,alpha,vocab_size)
+            if p!=0:
+                total_surprise=total_surprise-math.log(p)
+                step_count=step_count+1
+
+    return total_surprise/step_count       
+
 
 
 
@@ -42,5 +60,5 @@ if __name__ =="__main__":
     # print(voc)
     # print(count_bigrams(['ab', 'b']))
     t = count_bigrams(['ab', 'b'])
-    print(bigram_prob(t, EDGE, 'b', 1, 3))  
+    print(avg_nll(t, ['ab', 'b'], 1, 3))  
 
